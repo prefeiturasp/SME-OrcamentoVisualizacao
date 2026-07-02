@@ -1,17 +1,23 @@
-const d3 = require('d3v4');
-const slides = require('./slides').slides;
-const slidesConfigs = require('./slides_configs').configs;
+import * as d3 from 'd3v4';
+import { slides } from './slides.js';
+import { configs as slidesConfigs } from './slides_configs.js';
 
-// On every scroll event, check which element is on screen
+// No escopo global do módulo, definimos a variável de controle do slide ativo
+let activeSlideId = 's01';
+
+// Atribui o evento de scroll diretamente na inicialização do módulo
 window.onscroll = function() {
-  triggerSlides(false)
+  triggerSlides(false);
 };
 
 export function triggerSlides(reset) {
-  reset ? activeSlideId = undefined : false
-  var slideIds = Object.keys(slides);
-  for (var i = 0; i < slideIds.length; i++) {
-      var slideId = slideIds[i];
+  if (reset) {
+    activeSlideId = undefined;
+  }
+  
+  const slideIds = Object.keys(slides);
+  for (let i = 0; i < slideIds.length; i++) {
+      const slideId = slideIds[i];
       if (isElementOnScreen(slideId)) {
           setActiveSlide(slideId);
           break;
@@ -19,20 +25,28 @@ export function triggerSlides(reset) {
   }
 }
 
-let activeSlideId = 's01';
 function setActiveSlide(slideId) {
     if (slideId === activeSlideId) return;
 
-    let slide = slides[slideId]
+    let slide = slides[slideId];
 
-    slide.animation ? slide.animation() : false
+    if (slide.animation) {
+      slide.animation();
+    }
 
     activeSlideId = slideId;
 }
 
 function isElementOnScreen(id) {
-    var element = document.getElementById(id);
-    var bounds = element.getBoundingClientRect();
-    var check = bounds.top < (window.innerHeight / 1) && bounds.bottom > 0;
+    const element = document.getElementById(id);
+    if (!element) return false; // Evita quebras caso o ID não exista no DOM ainda
+    
+    const bounds = element.getBoundingClientRect();
+    const check = bounds.top < (window.innerHeight / 1) && bounds.bottom > 0;
     return check;
 }
+
+// Exportação padrão do módulo contendo as funções públicas para o index.js
+export default {
+  triggerSlides
+};

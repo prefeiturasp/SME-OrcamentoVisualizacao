@@ -1,12 +1,14 @@
-import './style/main.css'
+import './style/main.css';
 
-const slides = require('./slides');
-const dataSME = require('./data/budget.json');
-const dataPMSP = require('./data/pmsp_budget.json');
+// Importação das funções e dependências locais (com as extensões .js incluídas)
+import slides from './slides.js';
+import scroll from './scroll.js';
+import treemap from './treemap.js';
+import menu from './menu.js';
 
-const scroll = require('./scroll');
-const treemap = require('./treemap');
-const menu = require('./menu');
+// Importação nativa de arquivos JSON suportada pelo Vite
+import dataSME from './data/budget.json';
+import dataPMSP from './data/pmsp_budget.json';
 
 function isMobile() {
    if(window.devicePixelRatio > 1) {
@@ -17,21 +19,21 @@ function isMobile() {
 }
 
 window.onload = function() {
-  init()
+  init();
 };
 
 export function init() {
-  treemap.create("chart-wrapper-sme", "chart-sme", dataSME, true)
-  treemap.create("chart-wrapper-pmsp", "chart-pmsp", dataPMSP, false)
-  slides.setSlideText()
+  treemap.create("chart-wrapper-sme", "chart-sme", dataSME, true);
+  treemap.create("chart-wrapper-pmsp", "chart-pmsp", dataPMSP, false);
+  slides.setSlideText();
   // trigger slides to begin
-  scroll.triggerSlides(true)
+  scroll.triggerSlides(true);
 }
 
 window.addEventListener("resize", function () {
   // HACK:
-  slides.slides['i04'].prevWidth = undefined
-  slides.slides['i04'].prevHeight = undefined
+  slides.slides['i04'].prevWidth = undefined;
+  slides.slides['i04'].prevHeight = undefined;
 
-  init()
+  init();
 });
