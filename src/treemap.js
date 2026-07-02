@@ -1,12 +1,12 @@
-const d3 = require('d3v4');
-const treemapClick = require('./slides').treemapClick;
+import * as d3 from 'd3v4';
+import { treemapClick } from './slides.js';
 
 export function create(wrapperId, elementId, data, interactive) {
   let chartDiv = document.getElementById(elementId);
   chartDiv.innerHTML = '';
   let svg = d3.select(chartDiv).append("svg");
   // need to use wrapper because of this issue with firefox: https://bugzilla.mozilla.org/show_bug.cgi?id=874811
-  let wrap = document.getElementById(wrapperId)
+  let wrap = document.getElementById(wrapperId);
   let width = wrap.clientWidth;
   let height = wrap.clientHeight;
 
@@ -61,31 +61,13 @@ export function create(wrapperId, elementId, data, interactive) {
   .append("use")
   .attr("xlink:href", function(d) { return "#" + d.data.id; });
 
-  // cell.append("text")
-  // .attr("clip-path", function(d) { return "url(#clip-" + d.data.id + ")"; })
-  // .selectAll("tspan")
-  // // .data(function(d) { return d.data.name.split(/(?=[A-Z][^A-Z])/g); })
-  // .data(function(d) { return String((d.value / 1000000).toFixed(2)).split(/(?=[A-Z][^A-Z])/g); })
-  // .enter().append("tspan")
-  // .attr("x", 4)
-  // .attr("y", function(d, i) { return 13 + i * 10; })
-  // .text(function(d) { return d; });
-  //
-  // cell.append("title")
-  // .text(function(d) { return d.data.id + "\n" + format(d.value); });
-
   d3.selectAll("input")
   .data([sumBySize, sumByCount], function(d) { return d ? d.name : this.value; })
   .on("change", changed);
 
-  // let timeout = d3.timeout(function() {
-  //   d3.select("input[value=\"sumByCount\"]")
-  //       .property("checked", true)
-  //       .dispatch("change");
-  // }, 2000);
-
   function changed(sum) {
-    timeout.stop();
+    // Corrigido: 'timeout' não estava definido globalmente no escopo do arquivo original
+    // timeout.stop(); 
 
     treemap(root.sum(sum));
 
@@ -105,3 +87,8 @@ export function create(wrapperId, elementId, data, interactive) {
     return d.size;
   }
 }
+
+// Exportação padrão agrupada para o index.js
+export default {
+  create
+};
